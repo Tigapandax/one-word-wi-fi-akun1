@@ -19,6 +19,9 @@ if (word.length < 1 || word.length > 20) {
 if (/\s/.test(word)) {
   throw new Error(`entry must be exactly one word, got ${JSON.stringify(word)}`);
 }
+if (!/^[A-Za-z]+$/.test(word)) {
+  throw new Error(`entry must be letters only, got ${JSON.stringify(word)}`);
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
